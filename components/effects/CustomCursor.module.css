@@ -1,0 +1,125 @@
+/* ── Custom cursor — Jordan Sneaker ── */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.cursorVisible {
+  opacity: 1;
+}
+
+/* ── Dot → Sneaker shoe image ── */
+.dot {
+  width: 40px;
+  height: 40px;
+  background: url('/images/cursor-shoe.png') center / contain no-repeat;
+  border-radius: 0;
+  filter: drop-shadow(0 2px 8px rgba(26, 143, 227, 0.35));
+  transition: width 0.35s var(--ease-premium),
+              height 0.35s var(--ease-premium),
+              filter 0.35s var(--ease-premium),
+              transform 0.35s var(--ease-spring);
+}
+
+/* ── Ring (glowing aura, hidden by default) ── */
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  opacity: 0;
+  transition: width 0.4s var(--ease-premium),
+              height 0.4s var(--ease-premium),
+              opacity 0.4s var(--ease-premium),
+              border-radius 0.4s var(--ease-premium),
+              border-color 0.4s var(--ease-premium),
+              background 0.4s var(--ease-premium);
+}
+
+/* ── "VIEW" label on product hover ── */
+.label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin-top: 38px;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--white);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ─── Hover on links / buttons ─── */
+.cursorHover .dot {
+  transform: scale(0.8);
+  filter: drop-shadow(0 0 14px rgba(26, 143, 227, 0.6));
+}
+
+.cursorHover .ring {
+  width: 60px;
+  height: 60px;
+  opacity: 0.5;
+  border-color: var(--brand-blue);
+}
+
+/* ─── Hover on product cards — sneaker morph ─── */
+.cursorProduct .dot {
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 0 20px rgba(26, 143, 227, 0.7));
+  transform: rotate(-12deg);
+}
+
+.cursorProduct .ring {
+  width: 80px;
+  height: 80px;
+  opacity: 0.6;
+  border-color: var(--brand-blue);
+  background: rgba(26, 143, 227, 0.08);
+  /* Organic shoe-sole-inspired blob */
+  border-radius: 35% 65% 55% 45% / 40% 55% 45% 60%;
+  animation: morphBlob 3s ease-in-out infinite alternate;
+}
+
+@keyframes morphBlob {
+  0%   { border-radius: 35% 65% 55% 45% / 40% 55% 45% 60%; }
+  25%  { border-radius: 55% 45% 65% 35% / 60% 40% 55% 45%; }
+  50%  { border-radius: 45% 55% 35% 65% / 55% 45% 60% 40%; }
+  75%  { border-radius: 65% 35% 45% 55% / 45% 60% 40% 55%; }
+  100% { border-radius: 35% 65% 55% 45% / 40% 55% 45% 60%; }
+}
+
+/* ─── Hide on touch / reduced-motion ─── */
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none !important;
+  }
+}

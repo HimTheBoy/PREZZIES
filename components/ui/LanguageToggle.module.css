@@ -1,0 +1,30 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.option {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  transition: background var(--duration-fast) var(--ease-premium),
+              color var(--duration-fast) var(--ease-premium);
+  white-space: nowrap;
+}
+
+.optionActive {
+  background: var(--white-glass-strong);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.option:not(.optionActive):hover {
+  color: var(--text-primary);
+}

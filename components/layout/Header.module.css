@@ -1,0 +1,359 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  transition: transform var(--duration-normal) var(--ease-premium),
+              background-color var(--duration-normal) var(--ease-premium);
+}
+
+.headerHidden {
+  transform: translateY(-100%);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-md) var(--space-lg);
+  height: var(--header-height);
+}
+
+/* — Floating pill nav — */
+.navPill {
+  position: absolute;
+  top: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  /* Double‑bezel: outer shell */
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 18px 50px rgba(10, 25, 45, 0.12),
+    0 2px 0 rgba(255, 255, 255, 0.35) inset;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition:
+    background var(--duration-normal) var(--ease-premium),
+    box-shadow var(--duration-normal) var(--ease-premium),
+    transform var(--duration-normal) var(--ease-premium);
+}
+
+.headerScrolled .navPill {
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 22px 70px rgba(10, 25, 45, 0.14),
+    0 2px 0 rgba(255, 255, 255, 0.4) inset;
+}
+
+.navLink {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: 0.6rem 0.95rem;
+  position: relative;
+  border-radius: 9999px;
+  /* inner core */
+  background: transparent;
+  transition:
+    background var(--duration-normal) var(--ease-premium),
+    color var(--duration-fast) var(--ease-premium),
+    transform var(--duration-fast) var(--ease-spring);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity var(--duration-normal) var(--ease-premium),
+    transform var(--duration-normal) var(--ease-premium);
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: var(--brand-blue);
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.navLink:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.navLinkActive {
+  color: #0a3f72;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 10px 24px rgba(10, 25, 45, 0.10);
+}
+
+.navLinkActive::after {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(26, 143, 227, 0.22);
+}
+
+/* — Stock dropdown — */
+.shopDropdownWrap {
+  position: relative;
+}
+
+.shopDropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  min-width: 180px;
+  padding-top: 10px; /* bridge gap so hover doesn't break */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-premium),
+              transform var(--duration-fast) var(--ease-premium);
+  z-index: 100;
+}
+
+/* Inner panel with glass styling */
+.shopDropdown::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px; /* invisible bridge */
+}
+
+.shopDropdown > a {
+  position: relative;
+  z-index: 1;
+}
+
+.shopDropdownPanel {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-sm) 0;
+}
+
+.shopDropdownOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.shopDropdownLink {
+  display: block;
+  padding: var(--space-xs) var(--space-lg);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.shopDropdownLink:hover {
+  background: var(--brand-blue-50);
+  color: var(--brand-blue);
+}
+
+.shopDropdownLinkActive {
+  color: var(--brand-blue);
+  background: var(--brand-blue-50);
+}
+
+/* — Mobile shop group — */
+.mobileShopGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* — Logo — */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--brand-blue);
+  z-index: 10;
+}
+
+/* — Right actions — */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  z-index: 10;
+}
+
+.actionBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  transition: background var(--duration-fast) var(--ease-premium),
+              color var(--duration-fast) var(--ease-premium);
+}
+
+.actionBtn:hover {
+  background: var(--brand-blue-50);
+  color: var(--brand-blue);
+}
+
+.cartBadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-blue);
+  color: var(--white);
+  font-size: 0.625rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  padding: 0 4px;
+  animation: scaleIn var(--duration-normal) var(--ease-spring);
+}
+
+/* — Hamburger — */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  gap: 5px;
+  z-index: 10;
+}
+
+.hamburgerLine {
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform var(--duration-normal) var(--ease-premium),
+              opacity var(--duration-fast) var(--ease-premium);
+}
+
+.hamburgerOpen .hamburgerLine:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburgerOpen .hamburgerLine:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburgerOpen .hamburgerLine:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* — Mobile overlay — */
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgba(13, 27, 42, 0.92);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xl);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-premium);
+}
+
+.mobileOverlayOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobileNavLink {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slow) var(--ease-premium),
+              transform var(--duration-slow) var(--ease-premium),
+              color var(--duration-fast) var(--ease-premium);
+}
+
+.mobileOverlayOpen .mobileNavLink {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobileOverlayOpen .mobileNavLink:nth-child(1) { transition-delay: 100ms; }
+.mobileOverlayOpen .mobileNavLink:nth-child(2) { transition-delay: 150ms; }
+.mobileOverlayOpen .mobileNavLink:nth-child(3) { transition-delay: 200ms; }
+.mobileOverlayOpen .mobileNavLink:nth-child(4) { transition-delay: 250ms; }
+.mobileOverlayOpen .mobileNavLink:nth-child(5) { transition-delay: 300ms; }
+.mobileOverlayOpen .mobileNavLink:nth-child(6) { transition-delay: 350ms; }
+
+.mobileNavLink:hover {
+  color: var(--brand-blue);
+}
+
+/* — Search icon — */
+.searchBtn {
+  composes: actionBtn;
+}
+
+/* — Responsive — */
+@media (max-width: 1023px) {
+  .navPill {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .headerInner {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+}

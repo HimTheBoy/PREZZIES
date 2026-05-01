@@ -1,0 +1,7 @@
+[
+  { "id": "shoes", "name": "Shoes", "nameAr": "أحذية", "slug": "shoes", "image": "/images/categories/shoes.png", "count": 6 },
+  { "id": "tshirts", "name": "T-Shirts", "nameAr": "تيشيرتات", "slug": "tshirts", "image": "/images/categories/tshirts.png", "count": 2 },
+  { "id": "pants", "name": "Running Pants", "nameAr": "بناطيل رياضية", "slug": "pants", "image": "/images/categories/pants.png", "count": 1 },
+  { "id": "backpacks", "name": "Backpacks", "nameAr": "حقائب ظهر", "slug": "backpacks", "image": "/images/categories/backpacks.png", "count": 1 },
+  { "id": "crocs", "name": "Crocs", "nameAr": "كروكس", "slug": "crocs", "image": "/images/categories/crocs.png", "count": 2 }
+]

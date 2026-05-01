@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "Prezzies Mohandessin",
+    "nameAr": "بريزيز المهندسين",
+    "address": "3 Abdel Hamid Lotfy, beside Om Hassan restaurant, Dokki",
+    "addressAr": "٣ عبدالحميد لطفي بجوار مطعم ام حسن الدقي",
+    "phone": "01107207347",
+    "hours": "10:00 AM - 11:00 PM",
+    "hoursAr": "10:00 ص - 11:00 م",
+    "mapUrl": "https://maps.app.goo.gl/nLZzSJpTipwBhj6P7"
+  },
+  {
+    "id": 2,
+    "name": "Prezzies Nasr City",
+    "nameAr": "بريزيز مدينة نصر",
+    "address": "47 Mohamed Hassanein Heikal St, off Abbas El-Akkad, Nasr City",
+    "addressAr": "٤٧ ش محمد حسنين هيكل متفرع من عباس العقاد، مدينة نصر",
+    "phone": "01107207348",
+    "hours": "10:00 AM - 11:00 PM",
+    "hoursAr": "10:00 ص - 11:00 م",
+    "mapUrl": "https://maps.app.goo.gl/KLuK2mPkcm1Gmh6A8"
+  },
+  {
+    "id": 3,
+    "name": "Prezzies Alexandria",
+    "nameAr": "بريزيز الإسكندرية",
+    "address": "Laurent, Abu Qir St, beside B.TECH, Alexandria",
+    "addressAr": "لوران شارع ابو قير بجوار بي تك، الإسكندرية",
+    "phone": "01062069614",
+    "hours": "10:00 AM - 11:00 PM",
+    "hoursAr": "10:00 ص - 11:00 م",
+    "mapUrl": "https://maps.app.goo.gl/sh3GgkYAJ5Ec3Hma8"
+  }
+]
